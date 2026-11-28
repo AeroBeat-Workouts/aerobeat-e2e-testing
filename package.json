@@ -1,0 +1,23 @@
+{
+  "name": "@aerobeat/e2e-testing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end acceptance tests for the AeroBeat generative map service: real intake, real conversion, real error codes.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node scripts/run-tests.js unit",
+    "test:e2e": "node scripts/run-tests.js e2e",
+    "test:smoke": "node scripts/run-tests.js smoke",
+    "check": "npm run check:imports && npm run test",
+    "check:imports": "node scripts/check-imports.js",
+    "fixtures:build": "node scripts/build-fixtures.js",
+    "fixtures:verify": "node scripts/verify-fixtures.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}
