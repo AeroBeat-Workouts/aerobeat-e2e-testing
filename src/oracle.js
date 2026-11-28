@@ -54,7 +54,7 @@ export async function locateAuthoring() {
  */
 export async function inspectArchive(zipPath) {
   const { vendors } = await locateAuthoring();
-  const script = join(vendors, "e2e-inspect.mjs");
+  const script = join(vendors, "scripts", "e2e-inspect.mjs");
   try {
     const { stdout } = await run("node", [script, zipPath], { cwd: vendors, timeout: 120_000 });
     return { ok: true, manifest: JSON.parse(stdout) };
