@@ -82,7 +82,7 @@ stage(`server: intake ok, converted ${summary.conversion.difficulties.join("/")}
 // 4. browser assembly
 const outDir = join(work, "aeropkg");
 await run("node", ["scripts/validate-generated-assembly-browser.js"], { cwd: AUTHORING, timeout: 300_000,
-  env: { ...process.env, ASSEMBLY_BUNDLE: bundlePath, ASSEMBLY_AUDIO: audio, ASSEMBLY_OUT_DIR: outDir } });
+  env: { ...process.env, ASSEMBLY_ENCODER: "wasm", ASSEMBLY_BUNDLE: bundlePath, ASSEMBLY_AUDIO: audio, ASSEMBLY_OUT_DIR: outDir } });
 const files = (await readdir(outDir)).sort();
 stage(`browser: ${files.length} AEROPKG1 files assembled in Chromium`);
 

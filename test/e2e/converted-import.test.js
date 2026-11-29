@@ -50,7 +50,7 @@ test("bundle from the service, assembled in Chromium, parses and validates in th
 
   const outDir = join(root, "aeropkg");
   await run("node", ["scripts/validate-generated-assembly-browser.js"], { cwd: AUTHORING, timeout: 180_000,
-    env: { ...process.env, ASSEMBLY_BUNDLE: bundlePath, ASSEMBLY_AUDIO: original, ASSEMBLY_OUT_DIR: outDir } });
+    env: { ...process.env, ASSEMBLY_ENCODER: "wasm", ASSEMBLY_BUNDLE: bundlePath, ASSEMBLY_AUDIO: original, ASSEMBLY_OUT_DIR: outDir } });
   const files = (await readdir(outDir)).sort();
   assert.equal(files.length, 2, `one AEROPKG1 per difficulty: ${files.join(", ")}`);
 
