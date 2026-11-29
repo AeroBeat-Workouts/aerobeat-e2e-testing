@@ -9,6 +9,7 @@
 // identity, admission, storage, and the gate all run for real.
 
 import assert from "node:assert/strict";
+import { writeFakePackage } from "../../../aerobeat-bsgen-service/test/helpers/fake-package.js";
 import { suite, test, expectCode } from "../../scripts/run-tests.js";
 import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -62,9 +63,8 @@ async function service(options = {}) {
   const compute = {
     async run() {
       runs.count += 1;
-      const pkg = join(root, "out", `pkg-${runs.count}.zip`);
       await mkdir(join(root, "out"), { recursive: true });
-      await writeFile(pkg, "package-bytes");
+      const pkg = await writeFakePackage(join(root, "out"), `pkg-${runs.count}`);
       return { packagePath: pkg, elapsedMs: 5, bsgenVersion: "1.5.3" };
     },
     async capacity() {
@@ -141,8 +141,13 @@ test("the package endpoint serves the exact stored artifact", async () => {
 
   assert.equal(pkg.status, 200);
   assert.ok(pkg.body instanceof Uint8Array);
-  const text = new TextDecoder().decode(/** @type {Uint8Array} */ (pkg.body));
-  assert.equal(text, "package-bytes");
+  // Charts only: the song must not be in what the service serves.
+  const zip = join(tmpdir(), `served-${Date.now()}.zip`);
+  await writeFile(zip, /** @type {Uint8Array} */ (pkg.body));
+  const { stdout } = await run("unzip", ["-Z1", zip]);
+  const entries = stdout.trim().split("\n");
+  assert.ok(entries.includes("aerobeat-generation.json"), "served zip carries the audio manifest");
+  assert.ok(!entries.includes("song.egg"), "served zip must not contain the song");
   // The digest header must match what the metadata endpoint reported.
   assert.equal(
     /** @type {any} */ (pkg.headers)["x-aerobeat-sha256"],

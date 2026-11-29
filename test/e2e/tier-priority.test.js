@@ -11,6 +11,7 @@
 // load — that needs the AWS environment.
 
 import assert from "node:assert/strict";
+import { writeFakePackage } from "../../../aerobeat-bsgen-service/test/helpers/fake-package.js";
 import { suite, test } from "../../scripts/run-tests.js";
 import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -71,9 +72,8 @@ async function service(options = {}) {
     compute: {
       async run() {
         counter += 1;
-        const pkg = join(root, "out", `p${counter}.zip`);
         await mkdir(join(root, "out"), { recursive: true });
-        await writeFile(pkg, "x");
+        const pkg = await writeFakePackage(join(root, "out"), `p${counter}`);
         return { packagePath: pkg, elapsedMs: 1, bsgenVersion: "1.5.3" };
       },
       async capacity() { return { available: true, devices: 1 }; },
