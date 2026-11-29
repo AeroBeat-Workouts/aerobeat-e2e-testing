@@ -127,6 +127,28 @@ export const ERROR_CODES = Object.freeze({
     when: "Stored archive digest differs from the provider's current archive for the same map id.",
   },
 
+  taken_down: {
+    code: "taken_down",
+    httpStatus: 410,
+    retryable: false,
+    athleteMessage: "This song's map has been removed and is no longer available.",
+    when: "An admin removed the map. Tombstoned, so it is never regenerated.",
+  },
+  version_unavailable: {
+    code: "version_unavailable",
+    httpStatus: 400,
+    retryable: false,
+    athleteMessage: "That map version is not available. Try the current version.",
+    when: "Requested bsgen version is not one of legacy/stable/preview, or the tier does not allow new generation (legacy).",
+  },
+  audio_mismatch: {
+    code: "audio_mismatch",
+    httpStatus: 422,
+    retryable: false,
+    athleteMessage: "Your copy of this song does not match the one this map was made for.",
+    when: "Client-side assembly: the athlete's audio fails the manifest check (hash, or duration for extracted audio).",
+  },
+
   // ---- Internal -----------------------------------------------------------
   internal: {
     code: "internal",
