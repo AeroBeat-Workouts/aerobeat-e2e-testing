@@ -69,11 +69,9 @@ test("a YouTube map serves charts without the song, and the song once from /audi
   assert.equal(/** @type {any} */ (ok.body).chartKey, /** @type {any} */ (made.body).chartKey);
 
   const pkg = await api.handle({ method: "GET", path: `/v1/maps/youtube/${ID}/package`, query: Q });
-  const zip = join(root, "served.zip");
-  await (await import("node:fs/promises")).writeFile(zip, /** @type {Uint8Array} */ (pkg.body));
-  const entries = (await run("unzip", ["-Z1", zip])).stdout.trim().split("\n");
-  assert.ok(!entries.includes("song.egg"), "charts zip has no song");
-  const manifest = JSON.parse((await run("unzip", ["-p", zip, "aerobeat-generation.json"])).stdout);
+  const bundle = JSON.parse(new TextDecoder().decode(/** @type {Uint8Array} */ (pkg.body)));
+  assert.ok(bundle.packages.length > 0 && bundle.packages.every((p) => !p.package.song.audio), "converted charts, no song");
+  const manifest = bundle.audioManifest;
   assert.equal(manifest.source.serverDelivered, true);
   assert.equal(manifest.verify.kind, "sha256", "delivered audio is byte-exact, so it is hash-checked");
 

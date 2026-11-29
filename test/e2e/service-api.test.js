@@ -141,13 +141,15 @@ test("the package endpoint serves the exact stored artifact", async () => {
 
   assert.equal(pkg.status, 200);
   assert.ok(pkg.body instanceof Uint8Array);
-  // Charts only: the song must not be in what the service serves.
-  const zip = join(tmpdir(), `served-${Date.now()}.zip`);
-  await writeFile(zip, /** @type {Uint8Array} */ (pkg.body));
-  const { stdout } = await run("unzip", ["-Z1", zip]);
-  const entries = stdout.trim().split("\n");
-  assert.ok(entries.includes("aerobeat-generation.json"), "served zip carries the audio manifest");
-  assert.ok(!entries.includes("song.egg"), "served zip must not contain the song");
+  // Converted charts only: Flow/Boxing packages per difficulty plus the audio manifest,
+  // and no song anywhere in the bundle.
+  const bundle = JSON.parse(new TextDecoder().decode(/** @type {Uint8Array} */ (pkg.body)));
+  assert.equal(bundle.schema, "aerobeat/generated-converted-charts");
+  assert.deepEqual(bundle.packages.map((p) => p.difficulty), ["Easy", "Normal"]);
+  assert.ok(bundle.packages.every((p) => p.package.charts.some((c) => c.mode === "flow") && p.package.charts.some((c) => c.mode === "boxing")), "every difficulty has Flow and Boxing");
+  assert.ok(bundle.packages.every((p) => !p.package.song.audio), "no audio is bound server-side");
+  assert.equal(bundle.audioManifest.songFilename, "song.egg");
+  void writeFile; void tmpdir;
   // The digest header must match what the metadata endpoint reported.
   assert.equal(
     /** @type {any} */ (pkg.headers)["x-aerobeat-sha256"],
