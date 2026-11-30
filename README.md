@@ -63,3 +63,13 @@ These are planned as the service reaches them, in this order:
 4. Multi-account tier interaction under load
 5. Cache hit/miss and `input_stale` detection
 6. Stress runs at a few hundred maps
+
+## License
+
+The code is [MIT](LICENSE), Copyright (c) 2026 Gambit Games LLC.
+
+Third-party files keep their own licenses:
+
+- test fixtures are fetched at run time, not committed; they keep their own owners' terms.
+
+AeroBeat, the AeroBeat logo and AeroBeat art are trademarks of Gambit Games LLC. The open-source license covers the code only and grants no right to use the AeroBeat name or branding; forks must use a different name.

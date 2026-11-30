@@ -1,6 +1,7 @@
 {
   "name": "@aerobeat/e2e-testing",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "End-to-end acceptance tests for the AeroBeat generative map service: real intake, real conversion, real error codes.",
