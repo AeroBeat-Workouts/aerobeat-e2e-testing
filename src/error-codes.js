@@ -149,6 +149,31 @@ export const ERROR_CODES = Object.freeze({
     when: "Client-side assembly: the athlete's audio fails the manifest check (hash, or duration for extracted audio).",
   },
 
+  // ---- Device-code sign-in (RFC 8628 names) -------------------------------
+  authorization_pending: {
+    code: "authorization_pending",
+    httpStatus: 400,
+    retryable: true,
+    athleteMessage: "Waiting for you to approve the code on your phone or computer.",
+    when: "A headset polls for its device-code token before the athlete approved the code.",
+  },
+  expired_token: {
+    code: "expired_token",
+    httpStatus: 400,
+    retryable: false,
+    athleteMessage: "That sign-in code has expired. Start again for a new one.",
+    when: "A device code was used after it expired.",
+  },
+
+  // ---- Friends --------------------------------------------------------------
+  age_required: {
+    code: "age_required",
+    httpStatus: 403,
+    retryable: false,
+    athleteMessage: "Please tell us your birth month and year to use Friends.",
+    when: "A Friends route was called before the athlete answered the age step.",
+  },
+
   // ---- Internal -----------------------------------------------------------
   internal: {
     code: "internal",
