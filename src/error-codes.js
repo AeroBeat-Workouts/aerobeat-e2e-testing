@@ -174,6 +174,15 @@ export const ERROR_CODES = Object.freeze({
     when: "A Friends route was called before the athlete answered the age step.",
   },
 
+  // ---- My Music -------------------------------------------------------------
+  uploads_disabled: {
+    code: "uploads_disabled",
+    httpStatus: 403,
+    retryable: false,
+    athleteMessage: "Uploads are turned off for this account after repeated copyright notices.",
+    when: "Adding a song to My Music (file or YouTube link) after the account reached the copyright strike limit.",
+  },
+
   // ---- Internal -----------------------------------------------------------
   internal: {
     code: "internal",
