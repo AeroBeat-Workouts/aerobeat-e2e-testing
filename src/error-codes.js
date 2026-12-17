@@ -166,6 +166,13 @@ export const ERROR_CODES = Object.freeze({
   },
 
   // ---- Friends --------------------------------------------------------------
+  handle_taken: {
+    code: "handle_taken",
+    httpStatus: 409,
+    retryable: false,
+    athleteMessage: "That handle is taken. Choose another.",
+    when: "Another athlete already claimed this case-insensitive handle name.",
+  },
   age_required: {
     code: "age_required",
     httpStatus: 403,
