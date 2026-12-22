@@ -59,6 +59,13 @@ export const ERROR_CODES = Object.freeze({
     athleteMessage: "Too many requests just now. Try again shortly.",
     when: "Burst rate exceeded, independent of quota.",
   },
+  restart_limited: {
+    code: "restart_limited",
+    httpStatus: 429,
+    retryable: true,
+    athleteMessage: "This song could not be prepared after several tries. Try again later.",
+    when: "A failed or finished conversion job was started again too often (shared per job, 3 per 24 hours by default). details: jobId, retryAt, retryAfterSeconds.",
+  },
 
   // ---- Provider -----------------------------------------------------------
   provider_payload: {
@@ -111,6 +118,13 @@ export const ERROR_CODES = Object.freeze({
     retryable: true,
     athleteMessage: "The mapping service is busy. Your song is queued.",
     when: "No generation capacity available. Never silently fall back to CPU.",
+  },
+  worker_lost: {
+    code: "worker_lost",
+    httpStatus: 503,
+    retryable: true,
+    athleteMessage: "Preparing this song was interrupted. Try again.",
+    when: "Stored on a failed job whose worker stopped (lease expired) more often than the reclaim cap allows.",
   },
   generation_failed: {
     code: "generation_failed",
